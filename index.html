@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will It Blast?</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💥</text></svg>">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bebas Neue for chunky headers, Montserrat for clean data -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p-blue: #00A8FF;
+            --p-dark: #0A0A0A;
+            --p-white: #F4F4F4;
+            --p-accent: #FF1E56;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--p-dark);
+            color: var(--p-white);
+            overflow-x: hidden;
+        }
+        
+        .font-persona { font-family: 'Bebas Neue', cursive; letter-spacing: 2px; }
+
+        /* Dynamic Background with Halftone Fallback */
+        #dynamic-bg {
+            position: fixed;
+            inset: -5%;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(80%) contrast(120%) brightness(30%);
+            z-index: -2;
+            transition: background-image 0.5s ease-in-out;
+            background-color: #0A0A0A;
+        }
+
+        /* Persona Halftone / Diagonal Pattern Overlay */
+        .pattern-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(#00A8FF 1.5px, transparent 1.5px);
+            background-size: 12px 12px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        /* Persona UI Shapes */
+        .p-box {
+            background-color: var(--p-white);
+            color: var(--p-dark);
+            border: 4px solid var(--p-dark);
+            box-shadow: 8px 8px 0px var(--p-blue);
+            transform: skewX(-3deg);
+            transition: all 0.2s ease;
+        }
+        .p-box:hover {
+            box-shadow: 12px 12px 0px var(--p-accent);
+            transform: skewX(-3deg) translateY(-2px);
+        }
+        .unskew {
+            transform: skewX(3deg);
+        }
+
+        .p-button {
+            background-color: var(--p-blue);
+            color: var(--p-white);
+            border: 3px solid var(--p-dark);
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 4px 4px 0px var(--p-dark);
+            transition: all 0.1s ease;
+        }
+        .p-button:active {
+            box-shadow: 0px 0px 0px var(--p-dark);
+            transform: translate(4px, 4px);
+        }
+        .p-button:hover { background-color: var(--p-accent); }
+
+        .p-input {
+            border: 3px solid var(--p-dark);
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            border-radius: 0;
+            box-shadow: inset 2px 2px 0px rgba(0,0,0,0.1);
+        }
+        .p-input:focus { outline: none; border-color: var(--p-blue); }
+
+        /* Star Cutout accent */
+        .star-accent {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: var(--p-accent);
+            color: white;
+            font-family: 'Bebas Neue', cursive;
+            padding: 5px 15px;
+            transform: rotate(15deg);
+            border: 3px solid black;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="dynamic-bg"></div>
+    <div class="pattern-overlay"></div>
+
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <!-- HEADER -->
+        <header class="mb-10 relative">
+            <div class="inline-block bg-black text-white px-4 py-1 font-black italic transform -skew-x-12 border-2 border-white/20 mb-2">
+                WILL IT BLAST? // HARDWARE DIVISION
+            </div>
+            <h1 class="text-6xl md:text-8xl font-persona text-white drop-shadow-[4px_4px_0_#00A8FF] uppercase leading-none">
+                WILL IT <br><span class="text-[#00A8FF] drop-shadow-[4px_4px_0_#fff]">BLAST?</span>
+            </h1>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- LEFT PANEL: INPUTS -->
+            <div class="lg:col-span-5 space-y-8">
+                
+                <!-- URL Scraper (Demo) -->
+                <div class="p-box p-6 relative">
+                    <div class="star-accent text-xl">NEW!</div>
+                    <div class="unskew space-y-3">
+                        <h2 class="font-persona text-3xl">LINK SCANNER</h2>
+                        <p class="text-xs font-bold text-gray-600">PASTE A LAPTOP/PC STORE LINK TO AUTO-DETECT SPECS.</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="urlInput" class="p-input w-full p-2 text-sm" placeholder="https://amazon.com/laptop...">
+                            <button onclick="triggerScrape()" class="p-button px-4 text-xl">SCAN</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hardware Selection -->
+                <div class="p-box p-6">
+                    <div class="unskew space-y-5">
+                        <h2 class="font-persona text-4xl border-b-4 border-black pb-2 mb-4">SYSTEM CONFIG</h2>
+                        
+                        <!-- Device Type -->
+                        <div class="flex gap-4">
+                            <label class="font-bold flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="deviceType" value="desktop" checked class="w-5 h-5 accent-black" onchange="calculateFPS()"> Desktop PC
+                            </label>
+                            <label class="font-bold flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="deviceType" value="laptop" class="w-5 h-5 accent-black" onchange="calculateFPS()"> Laptop
+                            </label>
+                        </div>
+
+                        <!-- Game -->
+                        <div>
+                            <label class="font-black text-sm uppercase tracking-wider">Target Operation (Game)</label>
+                            <select id="gameSelect" class="p-input w-full p-3 mt-1" onchange="calculateFPS()">
+                                <option value="" disabled selected>-- SELECT GAME --</option>
+                                <option value="cyberpunk">Cyberpunk 2077</option>
+                                <option value="wukong">Black Myth: Wukong</option>
+                                <option value="rdr2">Red Dead Redemption 2</option>
+                                <option value="eldenring">Elden Ring</option>
+                                <option value="gta5">GTA V</option>
+                                <option value="valorant">Valorant / CS2</option>
+                            </select>
+                        </div>
+
+                        <!-- CPU List -->
+                        <div>
+                            <label class="font-black text-sm uppercase tracking-wider">Processor (CPU)</label>
+                            <select id="cpuSelect" class="p-input w-full p-3 mt-1" onchange="calculateFPS()">
+                                <option value="" disabled selected>-- SELECT CPU --</option>
+                                <optgroup label="Intel Core Desktop">
+                                    <option value="i9_14k">Intel Core i9-14900K / 14700K</option>
+                                    <option value="i7_13k">Intel Core i7-13700K / 12700K</option>
+                                    <option value="i5_13k">Intel Core i5-13600K / 14600K</option>
+                                    <option value="i5_12k">Intel Core i5-12400 / 13400</option>
+                                </optgroup>
+                                <optgroup label="AMD Ryzen Desktop">
+                                    <option value="ryzen_7800x3d">AMD Ryzen 7 7800X3D / 9800X3D</option>
+                                    <option value="ryzen_7700x">AMD Ryzen 7 7700X / 5800X3D</option>
+                                    <option value="ryzen_5600x">AMD Ryzen 5 5600X / 7600X</option>
+                                </optgroup>
+                                <optgroup label="Laptop Processors">
+                                    <option value="laptop_i9">Intel Core i9-14900HX / Ultra 9</option>
+                                    <option value="laptop_i7">Intel Core i7-13700H / 14700HX</option>
+                                    <option value="laptop_r7">AMD Ryzen 7 7840HS / 8845HS</option>
+                                    <option value="laptop_mid">Intel i5-12500H / Ryzen 5 6600H</option>
+                                    <option value="laptop_low">Older / Budget Laptop CPU</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- GPU List -->
+                        <div>
+                            <label class="font-black text-sm uppercase tracking-wider">Graphics Card (GPU)</label>
+                            <select id="gpuSelect" class="p-input w-full p-3 mt-1" onchange="calculateFPS()">
+                                <option value="" disabled selected>-- SELECT GPU --</option>
+                                <optgroup label="NVIDIA RTX 40-Series">
+                                    <option value="4090">RTX 4090 (24GB)</option>
+                                    <option value="4080">RTX 4080 / 4080 Super (16GB)</option>
+                                    <option value="4070ti">RTX 4070 Ti / Super (16GB/12GB)</option>
+                                    <option value="4070">RTX 4070 / Super (12GB)</option>
+                                    <option value="4060ti">RTX 4060 Ti (16GB/8GB)</option>
+                                    <option value="4060">RTX 4060 (8GB)</option>
+                                    <option value="4050">RTX 4050 (6GB)</option>
+                                </optgroup>
+                                <optgroup label="NVIDIA RTX 30-Series">
+                                    <option value="3090">RTX 3090 / 3090 Ti (24GB)</option>
+                                    <option value="3080">RTX 3080 / 3080 Ti (10GB/12GB)</option>
+                                    <option value="3070">RTX 3070 / 3070 Ti (8GB)</option>
+                                    <option value="3060ti">RTX 3060 Ti (8GB)</option>
+                                    <option value="3060">RTX 3060 (12GB/6GB)</option>
+                                    <option value="3050">RTX 3050 (8GB/6GB/4GB)</option>
+                                </optgroup>
+                                <optgroup label="NVIDIA GTX Series">
+                                    <option value="1660">GTX 1660 / Ti / Super (6GB)</option>
+                                    <option value="1650">GTX 1650 (4GB)</option>
+                                </optgroup>
+                                <optgroup label="AMD Radeon RX 7000/6000 Series">
+                                    <option value="7900xtx">RX 7900 XTX (24GB)</option>
+                                    <option value="7900xt">RX 7900 XT (20GB)</option>
+                                    <option value="7800xt">RX 7800 XT (16GB)</option>
+                                    <option value="7700xt">RX 7700 XT (12GB)</option>
+                                    <option value="7600">RX 7600 (8GB)</option>
+                                    <option value="6800xt">RX 6800 XT (16GB)</option>
+                                    <option value="6700xt">RX 6700 XT (12GB)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Res & RAM -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="font-black text-sm uppercase tracking-wider">Resolution</label>
+                                <select id="resSelect" class="p-input w-full p-3 mt-1" onchange="calculateFPS()">
+                                    <option value="" disabled selected>-- SELECT --</option>
+                                    <option value="1080">1080p</option>
+                                    <option value="1440">1440p</option>
+                                    <option value="2160">4K</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-black text-sm uppercase tracking-wider">Memory (RAM)</label>
+                                <select id="ramSelect" class="p-input w-full p-3 mt-1" onchange="calculateFPS()">
+                                    <option value="" disabled selected>-- SELECT --</option>
+                                    <option value="8">8 GB</option>
+                                    <option value="16">16 GB</option>
+                                    <option value="24">24 GB</option>
+                                    <option value="32">32 GB+</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Upscaling -->
+                        <div>
+                            <label class="font-black text-sm uppercase tracking-wider">Upscaling</label>
+                            <select id="upscaleSelect" class="p-input w-full p-3 mt-1" onchange="calculateFPS()">
+                                <option value="" disabled selected>-- SELECT --</option>
+                                <option value="1.0">Native Resolution</option>
+                                <option value="1.35">DLSS/FSR Quality</option>
+                                <option value="2.10">DLSS 3 Frame Gen</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: RESULTS -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- ALL OUT ATTACK BANNER -->
+                <div class="bg-[#00A8FF] text-white border-4 border-black p-4 transform skew-x-3 shadow-[6px_6px_0_#fff]">
+                    <div class="transform -skew-x-3 flex items-center justify-between">
+                        <h2 class="font-persona text-4xl m-0 leading-none text-black">BATTLE RESULTS</h2>
+                        <span id="deviceStatus" class="font-black bg-black text-white px-3 py-1">WAITING FOR INPUT...</span>
+                    </div>
+                </div>
+
+                <!-- SYSTEM VERDICT CARD -->
+                <div id="verdictBox" class="bg-gray-200 border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF] transition-all">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-persona text-2xl text-gray-600">SYSTEM CAPABILITY VERDICT</h3>
+                            <div id="verdictText" class="font-persona text-3xl text-black">SELECT ALL SPECS TO EVALUATE</div>
+                        </div>
+                        <div id="verdictBadge" class="bg-black text-white font-persona px-4 py-2 text-xl transform rotate-3">
+                            PENDING
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FPS Display Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    
+                    <div class="bg-white border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF]">
+                        <h3 class="font-persona text-2xl text-gray-500">LOW SETTINGS</h3>
+                        <div class="font-persona text-6xl text-black flex items-end gap-2">
+                            <span id="fpsLow">0</span> <span class="text-2xl mb-1 text-gray-400">FPS</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF]">
+                        <h3 class="font-persona text-2xl text-gray-500">MEDIUM SETTINGS</h3>
+                        <div class="font-persona text-6xl text-black flex items-end gap-2">
+                            <span id="fpsMed">0</span> <span class="text-2xl mb-1 text-gray-400">FPS</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-black border-4 border-white p-4 text-white shadow-[6px_6px_0_#00A8FF] col-span-2 relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 opacity-20 transform rotate-12">
+                            <h2 class="font-persona text-9xl">CRITICAL</h2>
+                        </div>
+                        <h3 class="font-persona text-3xl text-[#00A8FF] relative z-10">HIGH SETTINGS (TARGET)</h3>
+                        <div class="font-persona text-8xl text-white flex items-end gap-2 relative z-10">
+                            <span id="fpsHigh">0</span> <span class="text-4xl mb-2 text-gray-400">FPS</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#FF1E56] border-4 border-black p-4 text-white shadow-[4px_4px_0_#00A8FF]">
+                        <h3 class="font-persona text-2xl text-black">RAY TRACING</h3>
+                        <div class="font-persona text-6xl text-white flex items-end gap-2">
+                            <span id="fpsRT">0</span> <span class="text-2xl mb-1 text-black">FPS</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#7B1FA2] border-4 border-black p-4 text-white shadow-[4px_4px_0_#00A8FF]">
+                        <h3 class="font-persona text-2xl text-black">PATH TRACING</h3>
+                        <div class="font-persona text-6xl text-white flex items-end gap-2">
+                            <span id="fpsPT">0</span> <span class="text-2xl mb-1 text-black">FPS</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MOCK ALERT FOR URL SCRAPER -->
+    <div id="urlAlert" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="p-box p-8 max-w-lg">
+            <div class="unskew space-y-4 text-center">
+                <h2 class="font-persona text-5xl text-[#FF1E56]">SYSTEM LIMITATION</h2>
+                <p class="font-bold text-sm">
+                    Because this is a secure browser application, it cannot secretly scrape data from other websites (like Amazon) due to CORS security rules.
+                </p>
+                <p class="font-bold text-sm">
+                    To make this feature scan links in real-life, you would need to connect this UI to a backend server (Node.js/Python API).
+                </p>
+                <button onclick="document.getElementById('urlAlert').classList.add('hidden')" class="p-button w-full p-2 mt-4 text-2xl">I UNDERSTAND</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic Engine -->
+    <script>
+        const backgrounds = {
+            'cyberpunk': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/ss_26e7a2bd3c59f9ef784400e95a74e53caeb8e3cb.1920x1080.jpg',
+            'wukong': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/ss_84ab2c5ea6588dbf28e20b335ddc8ec7c9a2db17.1920x1080.jpg',
+            'rdr2': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/ss_a59441dfdfdeec5fbfdccefc30cb70e70a3120be.1920x1080.jpg',
+            'eldenring': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/ss_37a1f6aebba5056976ba203db0264ceeb4d90ceb.1920x1080.jpg',
+            'gta5': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/ss_8576ee3b68079633e144a9cd3716a5ef42d2a58b.1920x1080.jpg',
+            'valorant': 'https://cdn2.unrealengine.com/valorant-1920x1080-1a221f202534.jpg' 
+        };
+
+        const cpuScores = {
+            'i9_14k': 1.15,
+            'ryzen_7800x3d': 1.20,
+            'i7_13k': 1.10,
+            'ryzen_7700x': 1.05,
+            'i5_13k': 1.00,
+            'ryzen_5600x': 0.90,
+            'i5_12k': 0.85,
+            'laptop_i9': 1.05,
+            'laptop_i7': 0.95,
+            'laptop_r7': 0.95,
+            'laptop_mid': 0.80,
+            'laptop_low': 0.65
+        };
+
+        const gpuScores = {
+            '4090': { score: 140, rt: true },
+            '4080': { score: 105, rt: true },
+            '4070ti': { score: 85, rt: true },
+            '4070': { score: 75, rt: true },
+            '4060ti': { score: 65, rt: true },
+            '4060': { score: 55, rt: true },
+            '4050': { score: 40, rt: true },
+            '3090': { score: 95, rt: true },
+            '3080': { score: 85, rt: true },
+            '3070': { score: 65, rt: true },
+            '3060ti': { score: 55, rt: true },
+            '3060': { score: 45, rt: true },
+            '3050': { score: 30, rt: true },
+            '1660': { score: 25, rt: false },
+            '1650': { score: 18, rt: false },
+            '7900xtx': { score: 135, rt: true },
+            '7900xt': { score: 115, rt: true },
+            '7800xt': { score: 80, rt: true },
+            '7700xt': { score: 65, rt: true },
+            '7600': { score: 50, rt: true },
+            '6800xt': { score: 75, rt: true },
+            '6700xt': { score: 55, rt: true }
+        };
+
+        const gameRequirements = {
+            'cyberpunk': { demand: 1.0, rtDemand: 2.2, ptDemand: 4.2 },
+            'wukong': { demand: 0.95, rtDemand: 2.0, ptDemand: 3.8 },
+            'rdr2': { demand: 0.75, rtDemand: 1.8, ptDemand: 3.2 },
+            'eldenring': { demand: 0.6, rtDemand: 1.5, ptDemand: 2.8 },
+            'gta5': { demand: 0.30, rtDemand: 1.2, ptDemand: 2.0 },
+            'valorant': { demand: 0.15, rtDemand: 1.0, ptDemand: 1.0 }
+        };
+
+        let currentFpsState = { low: 0, med: 0, high: 0, rt: 0, pt: 0 };
+
+        function triggerScrape() {
+            document.getElementById('urlAlert').classList.remove('hidden');
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            if (start === end || isNaN(end)) {
+                obj.innerText = end;
+                return;
+            }
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 4);
+                obj.innerText = Math.floor(easeOut * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerText = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function calculateFPS() {
+            const gameKey = document.getElementById('gameSelect').value;
+            const cpuKey = document.getElementById('cpuSelect').value;
+            const gpuKey = document.getElementById('gpuSelect').value;
+            const resKey = document.getElementById('resSelect').value;
+            const ramKey = document.getElementById('ramSelect').value;
+            const upscaleKey = document.getElementById('upscaleSelect').value;
+            const isDesktop = document.querySelector('input[name="deviceType"]:checked').value === 'desktop';
+
+            if (gameKey) {
+                document.getElementById('dynamic-bg').style.backgroundImage = `url('${backgrounds[gameKey]}')`;
+            }
+
+            // Halt if incomplete
+            if (!gameKey || !cpuKey || !gpuKey || !resKey || !ramKey || !upscaleKey) {
+                document.getElementById('deviceStatus').innerText = "AWAITING ALL SPECIFICATIONS...";
+                document.getElementById('verdictText').innerText = "SELECT ALL SPECS TO EVALUATE";
+                document.getElementById('verdictBadge').innerText = "PENDING";
+                document.getElementById('verdictBox').className = "bg-gray-200 border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF]";
+                return; 
+            }
+
+            document.getElementById('deviceStatus').innerText = isDesktop ? "DESKTOP MODE ACTIVE" : "LAPTOP MODE ACTIVE";
+
+            const gpu = gpuScores[gpuKey];
+            const cpuMultiplier = cpuScores[cpuKey];
+            const game = gameRequirements[gameKey];
+            const ramVal = parseInt(ramKey);
+            const upscaler = parseFloat(upscaleKey);
+
+            let resFactor = 1.0;
+            if (resKey === '1440') resFactor = 0.70;
+            if (resKey === '2160') resFactor = 0.40;
+
+            let deviceMult = isDesktop ? 1.25 : 0.90;
+            if (ramVal < 16) deviceMult *= 0.80;
+            if (ramVal >= 24) deviceMult *= 1.05;
+
+            // CPU bottleneck is heavier at 1080p
+            let effectiveCpuMult = resKey === '1080' ? cpuMultiplier : 1.0 + ((cpuMultiplier - 1.0) * 0.5);
+
+            let baseHighFPS = (gpu.score / game.demand) * resFactor * deviceMult * effectiveCpuMult * upscaler;
+
+            let targetLow = Math.round(baseHighFPS * 1.6);
+            let targetMed = Math.round(baseHighFPS * 1.25);
+            let targetHigh = Math.round(baseHighFPS);
+            
+            let targetRT = "N/A";
+            let targetPT = "N/A";
+            
+            if (gpu.rt && !gpuKey.startsWith('16')) {
+                let rtBrandMult = gpuKey.startsWith('7') || gpuKey.startsWith('6') ? 0.75 : 1.0;
+                targetRT = Math.round((gpu.score / game.rtDemand) * resFactor * deviceMult * effectiveCpuMult * upscaler * rtBrandMult);
+                targetPT = Math.round((gpu.score / game.ptDemand) * resFactor * deviceMult * effectiveCpuMult * upscaler * rtBrandMult);
+            }
+
+            // Set Verdict
+            const verdictText = document.getElementById('verdictText');
+            const verdictBadge = document.getElementById('verdictBadge');
+            const verdictBox = document.getElementById('verdictBox');
+
+            if (targetHigh >= 60) {
+                verdictText.innerText = "IT WILL BLAST IT EASILY!";
+                verdictBadge.innerText = "BATTLE READY";
+                verdictBox.className = "bg-[#00A8FF] text-white border-4 border-black p-4 shadow-[4px_4px_0_#fff]";
+            } else if (targetHigh >= 30) {
+                verdictText.innerText = "WILL BLAST WITH SETTING COMPROMISES.";
+                verdictBadge.innerText = "PLAYABLE";
+                verdictBox.className = "bg-[#FFEE00] text-black border-4 border-black p-4 shadow-[4px_4px_0_#00A8FF]";
+            } else {
+                verdictText.innerText = "SYSTEM OVERLOAD! IT WON'T BLAST.";
+                verdictBadge.innerText = "UNPLAYABLE";
+                verdictBox.className = "bg-[#FF1E56] text-white border-4 border-black p-4 shadow-[4px_4px_0_#00A8FF]";
+            }
+
+            // Animate Numbers
+            animateValue("fpsLow", currentFpsState.low, targetLow, 800);
+            animateValue("fpsMed", currentFpsState.med, targetMed, 800);
+            animateValue("fpsHigh", currentFpsState.high, targetHigh, 800);
+            
+            if (targetRT === "N/A") {
+                document.getElementById('fpsRT').innerText = "N/A";
+                document.getElementById('fpsPT').innerText = "N/A";
+                currentFpsState.rt = 0;
+                currentFpsState.pt = 0;
+            } else {
+                animateValue("fpsRT", currentFpsState.rt, targetRT, 800);
+                animateValue("fpsPT", currentFpsState.pt, targetPT, 800);
+                currentFpsState.rt = targetRT;
+                currentFpsState.pt = targetPT;
+            }
+
+            currentFpsState.low = targetLow;
+            currentFpsState.med = targetMed;
+            currentFpsState.high = targetHigh;
+        }
+    </script>
+</body>
+</html>
