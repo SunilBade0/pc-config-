@@ -8,66 +8,153 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💥</text></svg>">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Bebas Neue for chunky headers, Montserrat for clean data -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
     <style>
         :root {
             --p-blue: #00A8FF;
             --p-dark: #0A0A0A;
             --p-white: #F4F4F4;
-            --p-accent: #FF1E56;
+            --p-accent: #E50012; /* Official P5 Red */
+            --p-accent-dark: #990000;
+            --p-yellow: #FFEE00;
         }
 
         body { 
             font-family: 'Montserrat', sans-serif; 
-            background-color: var(--p-dark);
+            background-color: var(--p-accent); /* Base background is now bright red */
             color: var(--p-white);
             overflow-x: hidden;
+            position: relative;
         }
         
         .font-persona { font-family: 'Bebas Neue', cursive; letter-spacing: 2px; }
 
-        /* Dynamic Background with Halftone Fallback */
+        /* =========================================
+           PERSONA 5 ULTIMATE BACKGROUND
+           ========================================= */
+
+        /* 1. Rotating Comic Book Action Lines (Sunburst) */
+        .p5-action-lines {
+            position: fixed;
+            inset: -100%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                transparent 0deg 5deg,
+                rgba(0, 0, 0, 0.15) 5deg 10deg,
+                transparent 10deg 18deg,
+                rgba(0, 0, 0, 0.25) 18deg 22deg
+            );
+            z-index: -5;
+            animation: spinBurst 120s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinBurst {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 2. Kinetic Scrolling Typography (Marquee) */
+        .p5-marquee-container {
+            position: fixed;
+            inset: -20%;
+            z-index: -4;
+            pointer-events: none;
+            transform: rotate(-12deg) skewX(-10deg); /* Aggressive angle */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            opacity: 0.8;
+        }
+        .p5-marquee-row {
+            display: flex;
+            width: 300vw;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 15vh;
+            color: rgba(0, 0, 0, 0.15);
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.15);
+        }
+        .scroll-left { animation: scrollLeft 35s linear infinite; }
+        .scroll-right { animation: scrollRight 40s linear infinite; }
+
+        @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-33.33%); } }
+        @keyframes scrollRight { 0% { transform: translateX(-33.33%); } 100% { transform: translateX(0); } }
+
+        /* 3. Floating Shapes */
+        .floating-shapes {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+        }
+        .f-shape {
+            position: absolute;
+            background: var(--p-dark);
+            opacity: 0.2;
+            animation: floatUp linear infinite;
+        }
+        .f-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(1); }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(2); }
+        }
+
+        /* 4. Themed Game Screenshot (Luminosity Blend + Torn Edges) */
         #dynamic-bg {
             position: fixed;
             inset: -5%;
             background-size: cover;
             background-position: center;
-            filter: grayscale(80%) contrast(120%) brightness(30%);
+            /* Grayscale + blend mode merges the image into the red/black background perfectly */
+            filter: grayscale(100%) contrast(150%) brightness(60%);
+            mix-blend-mode: luminosity; 
             z-index: -2;
-            transition: background-image 0.5s ease-in-out;
-            background-color: #0A0A0A;
+            opacity: 0; 
+            transition: opacity 0.6s ease-in-out;
+            /* Jagged, torn paper edges */
+            clip-path: polygon(2% 1%, 98% 4%, 95% 98%, 4% 95%, 1% 48%);
+            transform: scale(1.05) rotate(-1deg);
         }
 
-        /* Persona Halftone / Diagonal Pattern Overlay */
+        /* 5. Comic Halftone Dots Overlay */
         .pattern-overlay {
             position: fixed;
             inset: 0;
-            background-image: radial-gradient(#00A8FF 1.5px, transparent 1.5px);
+            background-image: radial-gradient(var(--p-dark) 2.5px, transparent 2.5px);
             background-size: 12px 12px;
-            opacity: 0.2;
+            opacity: 0.35;
             z-index: -1;
+            pointer-events: none;
         }
 
-        /* Persona UI Shapes */
+        /* =========================================
+           UI ELEMENTS
+           ========================================= */
         .p-box {
             background-color: var(--p-white);
             color: var(--p-dark);
             border: 4px solid var(--p-dark);
-            box-shadow: 8px 8px 0px var(--p-blue);
-            transform: skewX(-3deg);
+            box-shadow: 10px 10px 0px var(--p-dark);
+            transform: skewX(-4deg);
             transition: all 0.2s ease;
         }
         .p-box:hover {
-            box-shadow: 12px 12px 0px var(--p-accent);
-            transform: skewX(-3deg) translateY(-2px);
+            transform: skewX(-4deg) translateY(-2px);
+            box-shadow: 14px 14px 0px rgba(0,0,0,0.5);
         }
         .unskew {
-            transform: skewX(3deg);
+            transform: skewX(4deg);
         }
 
         .p-button {
-            background-color: var(--p-blue);
+            background-color: var(--p-dark);
             color: var(--p-white);
             border: 3px solid var(--p-dark);
             font-family: 'Bebas Neue', cursive;
@@ -76,14 +163,19 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            box-shadow: 4px 4px 0px var(--p-dark);
+            box-shadow: 4px 4px 0px var(--p-white);
             transition: all 0.1s ease;
         }
         .p-button:active {
-            box-shadow: 0px 0px 0px var(--p-dark);
+            box-shadow: 0px 0px 0px var(--p-white);
             transform: translate(4px, 4px);
         }
-        .p-button:hover { background-color: var(--p-accent); }
+        .p-button:hover { 
+            background-color: var(--p-white); 
+            color: var(--p-dark); 
+            box-shadow: 4px 4px 0px var(--p-dark);
+            border-color: var(--p-dark);
+        }
 
         .p-input {
             border: 3px solid var(--p-dark);
@@ -91,39 +183,94 @@
             color: #000;
             font-weight: 700;
             border-radius: 0;
-            box-shadow: inset 2px 2px 0px rgba(0,0,0,0.1);
+            box-shadow: inset 3px 3px 0px rgba(0,0,0,0.1);
         }
         .p-input:focus { outline: none; border-color: var(--p-blue); }
 
-        /* Star Cutout accent */
         .star-accent {
             position: absolute;
-            top: -15px;
-            right: -15px;
-            background: var(--p-accent);
-            color: white;
+            top: -20px;
+            right: -20px;
+            background: var(--p-yellow);
+            color: black;
             font-family: 'Bebas Neue', cursive;
             padding: 5px 15px;
-            transform: rotate(15deg);
-            border: 3px solid black;
+            transform: rotate(20deg);
+            border: 4px solid black;
             z-index: 10;
+            box-shadow: 4px 4px 0px black;
         }
+
+        /* Persona Character Cut-In Animations */
+        @keyframes cutInEntry {
+            0% { transform: translateX(-100%) skewX(-12deg); opacity: 0; }
+            70% { transform: translateX(10px) skewX(-12deg); opacity: 1; }
+            100% { transform: translateX(0) skewX(-12deg); opacity: 1; }
+        }
+        @keyframes floatIdle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes panicShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-5px, 3px); }
+            40% { transform: translate(5px, -3px); }
+            60% { transform: translate(-4px, -2px); }
+            80% { transform: translate(4px, 4px); }
+        }
+        .persona-cutin { animation: cutInEntry 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .anim-blue { animation: floatIdle 2.5s ease-in-out infinite; }
+        .anim-yellow { animation: floatIdle 1.5s ease-in-out infinite; }
+        .anim-red { animation: panicShake 0.12s infinite; }
     </style>
 </head>
 <body class="min-h-screen">
 
+    <!-- THEMED BACKGROUND LAYERS -->
+    <div class="p5-action-lines"></div>
+    
+    <div class="p5-marquee-container">
+        <!-- Row 1 -->
+        <div class="p5-marquee-row scroll-left">
+            <span>WILL IT BLAST? // SYSTEM CONFIG // HARDWARE //&nbsp;</span>
+            <span>WILL IT BLAST? // SYSTEM CONFIG // HARDWARE //&nbsp;</span>
+            <span>WILL IT BLAST? // SYSTEM CONFIG // HARDWARE //&nbsp;</span>
+        </div>
+        <!-- Row 2 -->
+        <div class="p5-marquee-row scroll-right text-outline">
+            <span>TAKE YOUR HEART // OVERCLOCK // FPS BOOST // WARNING //&nbsp;</span>
+            <span>TAKE YOUR HEART // OVERCLOCK // FPS BOOST // WARNING //&nbsp;</span>
+            <span>TAKE YOUR HEART // OVERCLOCK // FPS BOOST // WARNING //&nbsp;</span>
+        </div>
+        <!-- Row 3 -->
+        <div class="p5-marquee-row scroll-left" style="font-size: 20vh;">
+            <span>BENCHMARK // CRITICAL STRIKE //&nbsp;</span>
+            <span>BENCHMARK // CRITICAL STRIKE //&nbsp;</span>
+            <span>BENCHMARK // CRITICAL STRIKE //&nbsp;</span>
+        </div>
+    </div>
+
+    <div class="floating-shapes">
+        <div class="f-shape f-star" style="width: 100px; height: 100px; left: 10%; animation-duration: 15s; animation-delay: 0s;"></div>
+        <div class="f-shape f-star" style="width: 60px; height: 60px; left: 50%; animation-duration: 12s; animation-delay: 5s;"></div>
+        <div class="f-shape f-star" style="width: 150px; height: 150px; left: 80%; animation-duration: 20s; animation-delay: 2s;"></div>
+    </div>
+    
+    <!-- Dynamic Game Image -->
     <div id="dynamic-bg"></div>
+    <!-- Halftone comic overlay -->
     <div class="pattern-overlay"></div>
 
-    <div class="max-w-7xl mx-auto p-4 md:p-8">
+    <!-- MAIN APP CONTENT -->
+    <div class="max-w-7xl mx-auto p-4 md:p-8 relative z-10">
         
         <!-- HEADER -->
         <header class="mb-10 relative">
             <div class="inline-block bg-black text-white px-4 py-1 font-black italic transform -skew-x-12 border-2 border-white/20 mb-2">
                 WILL IT BLAST? // HARDWARE DIVISION
             </div>
-            <h1 class="text-6xl md:text-8xl font-persona text-white drop-shadow-[4px_4px_0_#00A8FF] uppercase leading-none">
-                WILL IT <br><span class="text-[#00A8FF] drop-shadow-[4px_4px_0_#fff]">BLAST?</span>
+            <h1 class="text-6xl md:text-8xl font-persona text-white drop-shadow-[6px_6px_0_#0A0A0A] uppercase leading-none">
+                WILL IT <br><span class="text-black drop-shadow-[6px_6px_0_#fff]">BLAST?</span>
             </h1>
         </header>
 
@@ -153,10 +300,10 @@
                         <!-- Device Type -->
                         <div class="flex gap-4">
                             <label class="font-bold flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="deviceType" value="desktop" checked class="w-5 h-5 accent-black" onchange="calculateFPS()"> Desktop PC
+                                <input type="radio" name="deviceType" value="desktop" checked class="w-6 h-6 accent-black" onchange="calculateFPS()"> Desktop PC
                             </label>
                             <label class="font-bold flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="deviceType" value="laptop" class="w-5 h-5 accent-black" onchange="calculateFPS()"> Laptop
+                                <input type="radio" name="deviceType" value="laptop" class="w-6 h-6 accent-black" onchange="calculateFPS()"> Laptop
                             </label>
                         </div>
 
@@ -280,21 +427,44 @@
             <div class="lg:col-span-7 space-y-6">
                 
                 <!-- ALL OUT ATTACK BANNER -->
-                <div class="bg-[#00A8FF] text-white border-4 border-black p-4 transform skew-x-3 shadow-[6px_6px_0_#fff]">
+                <div class="bg-white text-black border-4 border-black p-4 transform skew-x-3 shadow-[8px_8px_0_#0A0A0A]">
                     <div class="transform -skew-x-3 flex items-center justify-between">
-                        <h2 class="font-persona text-4xl m-0 leading-none text-black">BATTLE RESULTS</h2>
+                        <h2 class="font-persona text-4xl m-0 leading-none">BATTLE RESULTS</h2>
                         <span id="deviceStatus" class="font-black bg-black text-white px-3 py-1">WAITING FOR INPUT...</span>
                     </div>
                 </div>
 
+                <!-- PERSONA GIRL ANIMATED CUT-IN BANNER -->
+                <div id="personaGirlCutin" class="hidden relative overflow-hidden bg-black border-4 border-black p-4 shadow-[10px_10px_0_rgba(0,0,0,0.5)] transform -skew-x-4">
+                    <div class="flex items-center gap-4 unskew">
+                        
+                        <!-- Girl Avatar Graphic Container -->
+                        <div id="girlAvatarGraphic" class="w-32 h-32 flex-shrink-0 relative flex items-center justify-center border-4 border-black bg-white rounded-full overflow-hidden shadow-[4px_4px_0_#000]">
+                            <!-- SVG Avatar Injected via JS -->
+                        </div>
+
+                        <!-- Speech / Status Box -->
+                        <div class="flex-grow">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="girlNameTag" class="bg-black text-white font-persona text-xl px-2 py-0.5 border border-white">OPERATOR NAVI</span>
+                                <span id="girlMoodBadge" class="bg-[#00A8FF] text-black font-black text-xs px-2 py-0.5 uppercase border border-black">ANALYZING</span>
+                            </div>
+                            <div id="girlDialogue" class="font-bold text-sm md:text-lg leading-snug bg-white text-black p-3 border-4 border-black shadow-[4px_4px_0_#000] italic">
+                                "Select your specs on the left so I can calculate your performance!"
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
                 <!-- SYSTEM VERDICT CARD -->
-                <div id="verdictBox" class="bg-gray-200 border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF] transition-all">
+                <div id="verdictBox" class="bg-gray-200 border-4 border-black p-4 text-black shadow-[8px_8px_0_#0A0A0A] transition-all">
                     <div class="flex items-center justify-between">
                         <div>
                             <h3 class="font-persona text-2xl text-gray-600">SYSTEM CAPABILITY VERDICT</h3>
                             <div id="verdictText" class="font-persona text-3xl text-black">SELECT ALL SPECS TO EVALUATE</div>
                         </div>
-                        <div id="verdictBadge" class="bg-black text-white font-persona px-4 py-2 text-xl transform rotate-3">
+                        <div id="verdictBadge" class="bg-black text-white font-persona px-4 py-2 text-xl transform rotate-3 shadow-[3px_3px_0_rgba(0,0,0,0.3)]">
                             PENDING
                         </div>
                     </div>
@@ -303,61 +473,45 @@
                 <!-- FPS Display Grid -->
                 <div class="grid grid-cols-2 gap-6">
                     
-                    <div class="bg-white border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF]">
+                    <div class="bg-white border-4 border-black p-4 text-black shadow-[8px_8px_0_#0A0A0A] transform hover:scale-105 transition-transform">
                         <h3 class="font-persona text-2xl text-gray-500">LOW SETTINGS</h3>
                         <div class="font-persona text-6xl text-black flex items-end gap-2">
                             <span id="fpsLow">0</span> <span class="text-2xl mb-1 text-gray-400">FPS</span>
                         </div>
                     </div>
 
-                    <div class="bg-white border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF]">
+                    <div class="bg-white border-4 border-black p-4 text-black shadow-[8px_8px_0_#0A0A0A] transform hover:scale-105 transition-transform">
                         <h3 class="font-persona text-2xl text-gray-500">MEDIUM SETTINGS</h3>
                         <div class="font-persona text-6xl text-black flex items-end gap-2">
                             <span id="fpsMed">0</span> <span class="text-2xl mb-1 text-gray-400">FPS</span>
                         </div>
                     </div>
 
-                    <div class="bg-black border-4 border-white p-4 text-white shadow-[6px_6px_0_#00A8FF] col-span-2 relative overflow-hidden">
+                    <div class="bg-black border-4 border-white p-4 text-white shadow-[10px_10px_0_#0A0A0A] col-span-2 relative overflow-hidden transform hover:-translate-y-1 transition-transform">
                         <div class="absolute -right-10 -bottom-10 opacity-20 transform rotate-12">
-                            <h2 class="font-persona text-9xl">CRITICAL</h2>
+                            <h2 class="font-persona text-9xl text-white">CRITICAL</h2>
                         </div>
-                        <h3 class="font-persona text-3xl text-[#00A8FF] relative z-10">HIGH SETTINGS (TARGET)</h3>
+                        <h3 class="font-persona text-3xl text-[var(--p-accent)] relative z-10">HIGH SETTINGS (TARGET)</h3>
                         <div class="font-persona text-8xl text-white flex items-end gap-2 relative z-10">
                             <span id="fpsHigh">0</span> <span class="text-4xl mb-2 text-gray-400">FPS</span>
                         </div>
                     </div>
 
-                    <div class="bg-[#FF1E56] border-4 border-black p-4 text-white shadow-[4px_4px_0_#00A8FF]">
+                    <div class="bg-white border-4 border-black p-4 text-black shadow-[8px_8px_0_#0A0A0A]">
                         <h3 class="font-persona text-2xl text-black">RAY TRACING</h3>
-                        <div class="font-persona text-6xl text-white flex items-end gap-2">
-                            <span id="fpsRT">0</span> <span class="text-2xl mb-1 text-black">FPS</span>
+                        <div class="font-persona text-6xl text-black flex items-end gap-2">
+                            <span id="fpsRT">0</span> <span class="text-2xl mb-1 text-gray-400">FPS</span>
                         </div>
                     </div>
 
-                    <div class="bg-[#7B1FA2] border-4 border-black p-4 text-white shadow-[4px_4px_0_#00A8FF]">
+                    <div class="bg-white border-4 border-black p-4 text-black shadow-[8px_8px_0_#0A0A0A]">
                         <h3 class="font-persona text-2xl text-black">PATH TRACING</h3>
-                        <div class="font-persona text-6xl text-white flex items-end gap-2">
-                            <span id="fpsPT">0</span> <span class="text-2xl mb-1 text-black">FPS</span>
+                        <div class="font-persona text-6xl text-black flex items-end gap-2">
+                            <span id="fpsPT">0</span> <span class="text-2xl mb-1 text-gray-400">FPS</span>
                         </div>
                     </div>
                 </div>
 
-            </div>
-        </div>
-    </div>
-
-    <!-- MOCK ALERT FOR URL SCRAPER -->
-    <div id="urlAlert" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-        <div class="p-box p-8 max-w-lg">
-            <div class="unskew space-y-4 text-center">
-                <h2 class="font-persona text-5xl text-[#FF1E56]">SYSTEM LIMITATION</h2>
-                <p class="font-bold text-sm">
-                    Because this is a secure browser application, it cannot secretly scrape data from other websites (like Amazon) due to CORS security rules.
-                </p>
-                <p class="font-bold text-sm">
-                    To make this feature scan links in real-life, you would need to connect this UI to a backend server (Node.js/Python API).
-                </p>
-                <button onclick="document.getElementById('urlAlert').classList.add('hidden')" class="p-button w-full p-2 mt-4 text-2xl">I UNDERSTAND</button>
             </div>
         </div>
     </div>
@@ -374,42 +528,19 @@
         };
 
         const cpuScores = {
-            'i9_14k': 1.15,
-            'ryzen_7800x3d': 1.20,
-            'i7_13k': 1.10,
-            'ryzen_7700x': 1.05,
-            'i5_13k': 1.00,
-            'ryzen_5600x': 0.90,
-            'i5_12k': 0.85,
-            'laptop_i9': 1.05,
-            'laptop_i7': 0.95,
-            'laptop_r7': 0.95,
-            'laptop_mid': 0.80,
-            'laptop_low': 0.65
+            'i9_14k': 1.15, 'ryzen_7800x3d': 1.20, 'i7_13k': 1.10, 'ryzen_7700x': 1.05,
+            'i5_13k': 1.00, 'ryzen_5600x': 0.90, 'i5_12k': 0.85, 'laptop_i9': 1.05,
+            'laptop_i7': 0.95, 'laptop_r7': 0.95, 'laptop_mid': 0.80, 'laptop_low': 0.65
         };
 
         const gpuScores = {
-            '4090': { score: 140, rt: true },
-            '4080': { score: 105, rt: true },
-            '4070ti': { score: 85, rt: true },
-            '4070': { score: 75, rt: true },
-            '4060ti': { score: 65, rt: true },
-            '4060': { score: 55, rt: true },
-            '4050': { score: 40, rt: true },
-            '3090': { score: 95, rt: true },
-            '3080': { score: 85, rt: true },
-            '3070': { score: 65, rt: true },
-            '3060ti': { score: 55, rt: true },
-            '3060': { score: 45, rt: true },
-            '3050': { score: 30, rt: true },
-            '1660': { score: 25, rt: false },
-            '1650': { score: 18, rt: false },
-            '7900xtx': { score: 135, rt: true },
-            '7900xt': { score: 115, rt: true },
-            '7800xt': { score: 80, rt: true },
-            '7700xt': { score: 65, rt: true },
-            '7600': { score: 50, rt: true },
-            '6800xt': { score: 75, rt: true },
+            '4090': { score: 140, rt: true }, '4080': { score: 105, rt: true }, '4070ti': { score: 85, rt: true },
+            '4070': { score: 75, rt: true }, '4060ti': { score: 65, rt: true }, '4060': { score: 55, rt: true },
+            '4050': { score: 40, rt: true }, '3090': { score: 95, rt: true }, '3080': { score: 85, rt: true },
+            '3070': { score: 65, rt: true }, '3060ti': { score: 55, rt: true }, '3060': { score: 45, rt: true },
+            '3050': { score: 30, rt: true }, '1660': { score: 25, rt: false }, '1650': { score: 18, rt: false },
+            '7900xtx': { score: 135, rt: true }, '7900xt': { score: 115, rt: true }, '7800xt': { score: 80, rt: true },
+            '7700xt': { score: 65, rt: true }, '7600': { score: 50, rt: true }, '6800xt': { score: 75, rt: true },
             '6700xt': { score: 55, rt: true }
         };
 
@@ -423,9 +554,57 @@
         };
 
         let currentFpsState = { low: 0, med: 0, high: 0, rt: 0, pt: 0 };
+        let lastState = '';
+
+        /* Persona Anime Girl SVG Avatars */
+        const girlAvatars = {
+            blue: `
+                <svg viewBox="0 0 100 100" class="w-full h-full anim-blue">
+                    <circle cx="50" cy="50" r="50" fill="#00A8FF"/>
+                    <path d="M 20,40 Q 10,80 30,95 Q 50,100 70,95 Q 90,80 80,40 Z" fill="#003366"/>
+                    <ellipse cx="50" cy="48" rx="24" ry="26" fill="#FFE0BD"/>
+                    <path d="M 36,44 Q 42,38 48,44" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="62" cy="44" rx="4" ry="6" fill="#00A8FF"/>
+                    <circle cx="63" cy="42" r="1.5" fill="#FFF"/>
+                    <ellipse cx="36" cy="52" rx="4" ry="2" fill="#FF88A5" opacity="0.6"/>
+                    <ellipse cx="64" cy="52" rx="4" ry="2" fill="#FF88A5" opacity="0.6"/>
+                    <path d="M 44,58 Q 50,65 56,58" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M 25,40 Q 35,20 50,22 Q 65,20 75,40 Q 60,30 50,35 Q 40,30 25,40 Z" fill="#004488"/>
+                </svg>
+            `,
+            yellow: `
+                <svg viewBox="0 0 100 100" class="w-full h-full anim-yellow">
+                    <circle cx="50" cy="50" r="50" fill="#FFEE00"/>
+                    <path d="M 20,40 Q 10,80 30,95 Q 50,100 70,95 Q 90,80 80,40 Z" fill="#886600"/>
+                    <ellipse cx="50" cy="48" rx="24" ry="26" fill="#FFE0BD"/>
+                    <path d="M 33,36 Q 40,40 46,37" stroke="#000" stroke-width="2.5" fill="none"/>
+                    <path d="M 54,37 Q 60,40 67,36" stroke="#000" stroke-width="2.5" fill="none"/>
+                    <ellipse cx="40" cy="44" rx="4" ry="5" fill="#000"/>
+                    <ellipse cx="60" cy="44" rx="4" ry="5" fill="#000"/>
+                    <path d="M 70,30 Q 74,38 70,42 Q 66,38 70,30 Z" fill="#00A8FF"/>
+                    <ellipse cx="50" cy="58" rx="5" ry="4" fill="#660000"/>
+                    <path d="M 25,40 Q 35,20 50,22 Q 65,20 75,40 Q 60,30 50,35 Q 40,30 25,40 Z" fill="#B38600"/>
+                </svg>
+            `,
+            red: `
+                <svg viewBox="0 0 100 100" class="w-full h-full anim-red">
+                    <circle cx="50" cy="50" r="50" fill="#FF1E56"/>
+                    <path d="M 10,10 L 25,25 M 90,10 L 75,25 M 50,5 L 50,20 M 10,90 L 25,75 M 90,90 L 75,75" stroke="#FFEE00" stroke-width="3"/>
+                    <path d="M 15,35 Q 5,80 25,95 Q 50,105 75,95 Q 95,80 85,35 Z" fill="#440011"/>
+                    <ellipse cx="50" cy="50" rx="24" ry="26" fill="#FFE0BD"/>
+                    <circle cx="38" cy="44" r="6" fill="#FFF" stroke="#000" stroke-width="2"/>
+                    <circle cx="38" cy="44" r="2" fill="#000"/>
+                    <circle cx="62" cy="44" r="6" fill="#FFF" stroke="#000" stroke-width="2"/>
+                    <circle cx="62" cy="44" r="2" fill="#000"/>
+                    <path d="M 40,56 Q 50,52 60,56 Q 58,68 50,68 Q 42,68 40,56 Z" fill="#880000" stroke="#000" stroke-width="2"/>
+                    <path d="M 20,38 L 35,25 L 45,35 L 55,22 L 65,35 L 80,38 Q 60,28 50,33 Q 40,28 20,38 Z" fill="#880022"/>
+                    <path d="M 28,30 L 32,36 M 68,36 L 72,30" stroke="#000" stroke-width="2"/>
+                </svg>
+            `
+        };
 
         function triggerScrape() {
-            document.getElementById('urlAlert').classList.remove('hidden');
+            alert("This requires a backend API to bypass CORS rules to scrape retail websites directly.");
         }
 
         function animateValue(id, start, end, duration) {
@@ -449,6 +628,41 @@
             window.requestAnimationFrame(step);
         }
 
+        function updatePersonaGirl(state, fps) {
+            const cutinBox = document.getElementById('personaGirlCutin');
+            const avatarContainer = document.getElementById('girlAvatarGraphic');
+            const moodBadge = document.getElementById('girlMoodBadge');
+            const dialogue = document.getElementById('girlDialogue');
+
+            if (state === lastState) return;
+            lastState = state;
+
+            cutinBox.classList.remove('hidden');
+            cutinBox.classList.remove('persona-cutin');
+            void cutinBox.offsetWidth;
+            cutinBox.classList.add('persona-cutin');
+
+            if (state === 'blue') {
+                cutinBox.style.borderColor = "#00A8FF";
+                avatarContainer.innerHTML = girlAvatars.blue;
+                moodBadge.innerText = "ALL-OUT ATTACK";
+                moodBadge.className = "bg-[#00A8FF] text-black font-black text-xs px-2 py-0.5 uppercase border border-black";
+                dialogue.innerHTML = `WOAH! This rig will BLAST through at <span class="text-[#00A8FF] font-black text-xl">${fps} FPS</span> easily! All-out attack ready!`;
+            } else if (state === 'yellow') {
+                cutinBox.style.borderColor = "#FFEE00";
+                avatarContainer.innerHTML = girlAvatars.yellow;
+                moodBadge.innerText = "CAUTION";
+                moodBadge.className = "bg-[#FFEE00] text-black font-black text-xs px-2 py-0.5 uppercase border border-black";
+                dialogue.innerHTML = `Hmm... <span class="text-[#886600] font-black text-xl">${fps} FPS</span> is playable, but you might need to drop settings or use upscaling!`;
+            } else if (state === 'red') {
+                cutinBox.style.borderColor = "#FF1E56";
+                avatarContainer.innerHTML = girlAvatars.red;
+                moodBadge.innerText = "DANGER!";
+                moodBadge.className = "bg-[#FF1E56] text-white font-black text-xs px-2 py-0.5 uppercase border border-black";
+                dialogue.innerHTML = `MAYDAY! Only <span class="text-[#FF1E56] font-black text-xl">${fps} FPS</span>! System overload detected—this will turn into a slideshow!`;
+            }
+        }
+
         function calculateFPS() {
             const gameKey = document.getElementById('gameSelect').value;
             const cpuKey = document.getElementById('cpuSelect').value;
@@ -457,17 +671,20 @@
             const ramKey = document.getElementById('ramSelect').value;
             const upscaleKey = document.getElementById('upscaleSelect').value;
             const isDesktop = document.querySelector('input[name="deviceType"]:checked').value === 'desktop';
+            const bgDiv = document.getElementById('dynamic-bg');
 
             if (gameKey) {
-                document.getElementById('dynamic-bg').style.backgroundImage = `url('${backgrounds[gameKey]}')`;
+                bgDiv.style.backgroundImage = `url('${backgrounds[gameKey]}')`;
+                bgDiv.style.opacity = '0.7'; 
             }
 
-            // Halt if incomplete
             if (!gameKey || !cpuKey || !gpuKey || !resKey || !ramKey || !upscaleKey) {
                 document.getElementById('deviceStatus').innerText = "AWAITING ALL SPECIFICATIONS...";
                 document.getElementById('verdictText').innerText = "SELECT ALL SPECS TO EVALUATE";
                 document.getElementById('verdictBadge').innerText = "PENDING";
-                document.getElementById('verdictBox').className = "bg-gray-200 border-4 border-black p-4 text-black shadow-[4px_4px_0_#00A8FF]";
+                document.getElementById('verdictBox').className = "bg-gray-200 border-4 border-black p-4 text-black shadow-[8px_8px_0_#0A0A0A]";
+                document.getElementById('personaGirlCutin').classList.add('hidden');
+                lastState = '';
                 return; 
             }
 
@@ -487,7 +704,6 @@
             if (ramVal < 16) deviceMult *= 0.80;
             if (ramVal >= 24) deviceMult *= 1.05;
 
-            // CPU bottleneck is heavier at 1080p
             let effectiveCpuMult = resKey === '1080' ? cpuMultiplier : 1.0 + ((cpuMultiplier - 1.0) * 0.5);
 
             let baseHighFPS = (gpu.score / game.demand) * resFactor * deviceMult * effectiveCpuMult * upscaler;
@@ -505,7 +721,6 @@
                 targetPT = Math.round((gpu.score / game.ptDemand) * resFactor * deviceMult * effectiveCpuMult * upscaler * rtBrandMult);
             }
 
-            // Set Verdict
             const verdictText = document.getElementById('verdictText');
             const verdictBadge = document.getElementById('verdictBadge');
             const verdictBox = document.getElementById('verdictBox');
@@ -513,18 +728,20 @@
             if (targetHigh >= 60) {
                 verdictText.innerText = "IT WILL BLAST IT EASILY!";
                 verdictBadge.innerText = "BATTLE READY";
-                verdictBox.className = "bg-[#00A8FF] text-white border-4 border-black p-4 shadow-[4px_4px_0_#fff]";
+                verdictBox.className = "bg-[#00A8FF] text-white border-4 border-black p-4 shadow-[8px_8px_0_#0A0A0A]";
+                updatePersonaGirl('blue', targetHigh);
             } else if (targetHigh >= 30) {
                 verdictText.innerText = "WILL BLAST WITH SETTING COMPROMISES.";
                 verdictBadge.innerText = "PLAYABLE";
-                verdictBox.className = "bg-[#FFEE00] text-black border-4 border-black p-4 shadow-[4px_4px_0_#00A8FF]";
+                verdictBox.className = "bg-[#FFEE00] text-black border-4 border-black p-4 shadow-[8px_8px_0_#0A0A0A]";
+                updatePersonaGirl('yellow', targetHigh);
             } else {
                 verdictText.innerText = "SYSTEM OVERLOAD! IT WON'T BLAST.";
                 verdictBadge.innerText = "UNPLAYABLE";
-                verdictBox.className = "bg-[#FF1E56] text-white border-4 border-black p-4 shadow-[4px_4px_0_#00A8FF]";
+                verdictBox.className = "bg-[#FF1E56] text-white border-4 border-black p-4 shadow-[8px_8px_0_#0A0A0A]";
+                updatePersonaGirl('red', targetHigh);
             }
 
-            // Animate Numbers
             animateValue("fpsLow", currentFpsState.low, targetLow, 800);
             animateValue("fpsMed", currentFpsState.med, targetMed, 800);
             animateValue("fpsHigh", currentFpsState.high, targetHigh, 800);
